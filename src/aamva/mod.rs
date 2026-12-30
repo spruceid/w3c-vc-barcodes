@@ -128,7 +128,7 @@ impl ProtectedComponentIndex {
         }
 
         data_to_canonicalize.sort_unstable();
-        let canonical_data = data_to_canonicalize.as_slice().join([].as_slice());
+        let canonical_data = data_to_canonicalize.join([].as_slice());
         Sha256::digest(canonical_data).into()
     }
 }
