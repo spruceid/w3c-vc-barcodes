@@ -4,7 +4,7 @@ use ssi::{
         ProofValidationError, ResolverProvider, ResourceProvider, Verification,
     },
     status::bitstring_status_list_20240406::StatusPurpose,
-    verification_methods::{Multikey, VerificationMethodResolver},
+    verification_methods::{ControllerProvider, Multikey, VerificationMethodResolver},
 };
 
 use crate::{
@@ -49,7 +49,7 @@ pub async fn verify<T, R, C>(
 ) -> Result<Verification, ProofValidationError>
 where
     T: OpticalBarcodeCredentialSubject,
-    R: VerificationMethodResolver<Method = Multikey>,
+    R: VerificationMethodResolver<Method = Multikey> + ControllerProvider,
     C: TerseStatusListProvider,
 {
     let optical_data = vc
@@ -67,7 +67,7 @@ pub async fn verify_from_optical_data<T, R, C>(
 ) -> Result<Verification, ProofValidationError>
 where
     T: OpticalBarcodeCredentialSubject,
-    R: VerificationMethodResolver<Method = Multikey>,
+    R: VerificationMethodResolver<Method = Multikey> + ControllerProvider,
     C: TerseStatusListProvider,
 {
     for terse_entry in &vc.credential_status {
